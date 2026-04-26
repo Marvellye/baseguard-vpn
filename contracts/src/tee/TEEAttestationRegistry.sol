@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.17;
 
-import {Subcall} from "@oasisprotocol/sapphire-contracts/contracts/Subcall.sol";
+// NOTE: This contract is DEPRECATED.
+// BaseGuard VPN has migrated from Oasis Sapphire to Base.
+// Use BaseGuardRegistry.sol instead.
+// This file is kept only for historical reference.
 
 /// @title TEEAttestationRegistry
 /// @notice Stores attestation records for VPN nodes on Oasis Sapphire.
