@@ -1,4 +1,4 @@
-<img width="1500" height="500" alt="baseguard_banner" src="https://github.com/user-attachments/assets/03cb256b-d8ae-447e-9a9e-673cb4e30e0d" />
+<img width="1500" height="500" alt="baseguard_banner" src="mainbanner.png" />
 
 # 🛡️ BaseGuard VPN
 
