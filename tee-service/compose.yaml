@@ -1,0 +1,46 @@
+services:
+  baseguard-vpn:
+    build:
+      context: ..
+      dockerfile: tee-service/Dockerfile
+    container_name: baseguard-vpn
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    ports:
+      - "8080:8080"       # HTTP registration & payment API
+      - "8443:8443"       # WebSocket proxy
+      - "51820:51820/udp" # WireGuard UDP (direct)
+    volumes:
+      - baseguard-data:/app/data
+    environment:
+      # --- Server identity ---
+      - BT_PAYMENT_SERVER=1
+      - BT_HTTP_BIND=0.0.0.0:8080
+      - BT_WS_BIND=0.0.0.0:8443
+      - BT_WG_PORT=51820
+      - BT_PUBLIC_IP=${PUBLIC_IP:-127.0.0.1}
+      - WG_LOG_LEVEL=info
+      # --- Base Payment (Base Sepolia defaults) ---
+      - BT_CHAIN_ID=84532
+      - BT_USDC_CONTRACT=036CbD53842c5426634e7929541eC2318f3dCF7e
+      - BT_GATEWAY_WALLET=${GATEWAY_WALLET}
+      - BT_QUOTA_MB=10
+      - BT_PAYMENT_AMOUNT=10000
+      - BT_RPC_URL=https://sepolia.base.org
+      - BT_GATEWAY_API=https://payments.baseguard.xyz
+      # --- TEE Registration ---
+      - PUBLIC_IP=${PUBLIC_IP:-127.0.0.1}
+      - HTTP_PORT=8080
+      - WS_PORT=8443
+      - LABEL=${LABEL:-baseguard-node-001}
+      - HUMAN_ONLY=${HUMAN_ONLY:-false}
+      # --- BaseGuard Registry (Base) ---
+      - BASE_RPC_URL=${BASE_RPC_URL:-https://sepolia.base.org}
+      - BASEGUARD_REGISTRY=${BASEGUARD_REGISTRY}
+      - PRIVATE_KEY=${PRIVATE_KEY}
+    restart: unless-stopped
+
+volumes:
+  baseguard-data:
