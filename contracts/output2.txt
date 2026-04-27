@@ -1,0 +1,37 @@
+user@DESKTOP-7KNL54K MINGW64 ~/Desktop/Projects/base-vpn/veil-vpn/contracts (main)
+$ forge create --broadcast --rpc-url "https://base-sepolia.g.alchemy.com/v2/pTQdw4qdzVs2xEtL5AH7v" --private-key 0x7a6e07e2eabdb83ea35d57393cabb75c15b3fb2ba35c109fbe7c657c0e21522b src/BaseGuardDeployer.sol:BaseGuardDeployer --constructor-args 0x036CbD53842c5426634e7929541eC2318f3dCF7e
+[⠊] Compiling...
+No files changed, compilation skipped
+Deployer: 0x68961010D86aADFaE56161278B747297D96db4d9
+Deployed to: 0x802cc3Bd0A987f1bf0B0d331D8d525A7597731F1
+Transaction hash: 0xc83578966d0d9f349ed4ce9441704410d3c89892bc1ea7de816de84efdb6bda1
+
+user@DESKTOP-7KNL54K MINGW64 ~/Desktop/Projects/base-vpn/veil-vpn/tee-service (main)
+$ npm run register
+
+> tee-service@1.0.0 register
+> tsx src/register.ts
+
+=== BaseGuard VPN Node Registration ===
+
+[Init] Wallet address: 0x68961010D86aADFaE56161278B747297D96db4d9
+
+--- Step 1: Base Registration ---
+[Base] Registering node: alpha-node (0x8fa55a80d8ab1c091b824f3675b5c8b676ab077f35a344bc07b967448fe90e4f)      
+[Base] Transaction sent: 0xc6c223284e9b4949e912f7b7531ac7c45841709b21df540efc36ed47abf395c7
+[Base] Node registered successfully!
+
+--- Step 2: TEE Attestation (Base) ---
+[Base] Submitting TEE Proof for 0x8fa55a80d8ab1c091b824f3675b5c8b676ab077f35a344bc07b967448fe90e4f...
+[Base] (Hardware quote generation simulated)
+[Base] TEE Verification successful (Simulation)        
+
+=== BaseGuard Registration Complete ===
+Label:       alpha-node
+Node Hash:   0x8fa55a80d8ab1c091b824f3675b5c8b676ab077f35a344bc07b967448fe90e4f
+Public Key:  alpha-test-key-123
+Endpoint:    204.168.211.96:51820
+Human Only:  false
+
+user@DESKTOP-7KNL54K MINGW64 ~/Desktop/Projects/base-vpn/veil-vpn/tee-service (main)
+$

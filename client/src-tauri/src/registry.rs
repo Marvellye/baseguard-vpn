@@ -11,7 +11,7 @@ const NODES_SELECTOR: [u8; 4] = [0x09, 0xa4, 0x0d, 0x20];
 
 /// Default BaseGuard Registry address on Base Sepolia
 /// TODO: Update after contract deployment
-const DEFAULT_REGISTRY: &str = "0x0000000000000000000000000000000000000000";
+const DEFAULT_REGISTRY: &str = "0x373faE9Bd443457722dc061EE1f2Be3C08f1811a";
 
 fn registry_address() -> String {
     std::env::var("BASEGUARD_REGISTRY").unwrap_or_else(|_| DEFAULT_REGISTRY.to_string())

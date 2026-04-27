@@ -95,7 +95,7 @@ async fn get_ens_text(name: &str, key: &str) -> Result<String, String> {
     });
 
     let client = reqwest::Client::builder()
-        .user_agent("VeilVPN/1.0")
+        .user_agent("BaseGuardVPN/1.0")
         .timeout(std::time::Duration::from_secs(5))
         .build()
         .map_err(|e| format!("HTTP error: {e}"))?;

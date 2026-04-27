@@ -143,7 +143,7 @@ async fn start_world_id(
         resp["signature"].as_str().unwrap_or(""),
     ).map_err(|e| format!("Invalid RP context: {e}"))?;
 
-    let action = resp["action"].as_str().unwrap_or("veil-vpn-connect").to_string();
+    let action = resp["action"].as_str().unwrap_or("baseguard-vpn-connect").to_string();
 
     // 2. Get signal (WireGuard pubkey)
     let signal = vpn::get_pubkey_b64().unwrap_or_default();
@@ -248,7 +248,7 @@ pub fn run() {
             let tray_icon = tauri::image::Image::from_bytes(include_bytes!("../icons/tray.png"))
                 .expect("failed to load tray icon");
             let _tray = TrayIconBuilder::new()
-                .tooltip("Veil VPN")
+                .tooltip("Base Guard")
                 .icon(tray_icon)
                 .icon_as_template(true)
                 .on_tray_icon_event(|tray, event| {

@@ -1,6 +1,6 @@
-name: veil-vpn
+name: baseguard-vpn
 version: 0.1.0
-author: veil-vpn
+author: baseguard-vpn
 license: MIT
 tee: tdx
 kind: container

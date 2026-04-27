@@ -100,7 +100,7 @@ impl RegistrationState {
         });
         let world_rp_id = std::env::var("BT_WORLD_RP_ID").unwrap_or_default();
         let world_action = std::env::var("BT_WORLD_ACTION")
-            .unwrap_or_else(|_| "veil-vpn-connect".into());
+            .unwrap_or_else(|_| "baseguard-vpn-connect".into());
 
         if world_signing_key.is_some() {
             tracing::info!("World ID RP signing enabled (rp_id={})", world_rp_id);
@@ -497,7 +497,7 @@ fn verify_world_proof(
 
     let client = reqwest::blocking::Client::builder()
         .timeout(std::time::Duration::from_secs(15))
-        .user_agent("Mozilla/5.0 VeilVPN/1.0")
+        .user_agent("Mozilla/5.0 BaseGuardVPN/1.0")
         .build()
         .map_err(|e| format!("HTTP client error: {e}"))?;
 

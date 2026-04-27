@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { QRCodeSVG } from "qrcode.react";
-import logo from "./logo.svg";
+import logo from "./logo.png";
 
 
 type VpnStatus =
@@ -39,9 +39,9 @@ interface Server {
 }
 
 const SERVERS: Server[] = [
+  { ens: "alpha-node.base.eth", region: "US", ip: "204.168.211.96", humanOnly: false },
   { ens: "main.baseguard.base.eth", region: "EU", ip: "37.27.29.160", humanOnly: false },
   { ens: "premium.baseguard.base.eth", region: "US", ip: "204.168.211.96", humanOnly: true },
-  { ens: "dev.baseguard.base.eth", region: "EU", ip: "37.27.29.160", humanOnly: false },
 ];
 
 export default function App() {
@@ -127,7 +127,7 @@ export default function App() {
     if (!ensInput.trim()) return;
     try {
       setError(null);
-      const fullName = `${ensInput.trim()}.veil.eth`;
+      const fullName = `${ensInput.trim()}.base.eth`;
       const info = await invoke<{
         ens_name: string;
         is_human: boolean;
@@ -329,7 +329,7 @@ export default function App() {
                   onKeyDown={(e) => { if (e.key === "Enter") resolveEns(); }}
                   spellCheck={false}
                 />
-                <span className="ens-suffix">.veil.eth</span>
+                <span className="ens-suffix">.base.eth</span>
                 <button className="ens-go" onClick={resolveEns} disabled={!ensInput.trim()}>GO</button>
               </div>
             </div>
